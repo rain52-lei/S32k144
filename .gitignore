@@ -1,0 +1,24 @@
+build/
+Debug_FLASH/
+.metadata/
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+__pycache__/
+*.log
+*.map
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+*.bak
+*.tmp
+Project_Settings/Debugger/*.launch
+.settings/language.settings.xml
+# Private learning material and local requirements are kept outside source publishing.
+Documentation/*.md
+Documentation/USER_REQUIREMENTS.txt
+.obsidian/

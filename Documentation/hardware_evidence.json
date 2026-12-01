@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-01",
+  "version": "BCM-S32K144-2.0.1",
+  "firmware_sha256": {
+    "boot": "7cbeb32f9e94eeb4dec64e1c99f9e7156df7dbcc24920d319e867f60221303f0",
+    "app_a": "055e355253817699cb6addb3202dc8102565ce4a19bc08e2d126eda994cabe08",
+    "app_b": "e19a2e3d9eafcdd7ccb52018fb07408e8f4fbcdd61c327ab957354fa644e3d38"
+  },
+  "passed": [
+    "initial_factory_download",
+    "boot_app_a_app_b_readback",
+    "boot_to_app_a",
+    "10ms_control_jobs_and_watchdog_progress",
+    "swd_uds_programming_safety_gates",
+    "swd_uds_52_sector_erase_338_transfer_blocks",
+    "swd_uds_duplicate_block_sequence_wrap_crc_rejection",
+    "swd_active_slot_unchanged_during_download",
+    "swd_unconfirmed_trial_reset_rollback",
+    "swd_injected_unhealthy_trial_timeout_rollback",
+    "swd_healthy_trial_confirm_b_and_a",
+    "eeprom64_uds_write_commit_and_reset_persistence"
+  ],
+  "observations": {
+    "sample_delta_ms": 501,
+    "watchdog_feed_delta": 50,
+    "control_job_delta": 50,
+    "skipped_periods": 0,
+    "slot_base": "0x10000",
+    "nvm_fault": false,
+    "nvm_loaded": true,
+    "nvm_dirty": false
+  },
+  "metadata": {
+    "staged": {
+      "generation": 2,
+      "active": 0,
+      "pending": 1,
+      "tried": 0
+    },
+    "trial": {
+      "generation": 3,
+      "active": 0,
+      "pending": 1,
+      "tried": 1
+    },
+    "rollback": {
+      "generation": 4,
+      "active": 0,
+      "pending": 255,
+      "tried": 0
+    },
+    "confirmed_app_b": {
+      "generation": 7,
+      "active": 1,
+      "pending": 255,
+      "tried": 0
+    },
+    "confirmed_app_a": {
+      "generation": 10,
+      "active": 0,
+      "pending": 255,
+      "tried": 0
+    },
+    "injected_fault_app_b": {
+      "generation": 13,
+      "active": 0,
+      "pending": 255,
+      "tried": 0
+    }
+  },
+  "method": "SWD invokes the compiled ARM diagnostic services; a temporary RAM helper batches calls. This does not exercise physical CAN or ISO-TP on the bus.",
+  "health_trial_fixture": "Confirmation and NVM fault trials re-stage existing verified images, without another download. NVM fault is injected in RAM.",
+  "not_passed": [
+    "physical CAN UDS programming and Bus-Off",
+    "physical LIN and independent slave",
+    "real power-cut Flash/EEPROM tests",
+    "STM32 display integration"
+  ],
+  "full_hardware_acceptance_complete": false,
+  "evidence_availability": "Original local bench logs are not included. Methods, limits and image digests are recorded here and in README."
+}
